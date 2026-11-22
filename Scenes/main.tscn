@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://pd6ds2wwjboc" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://dpfe8174gyghm" path="res://Scripts/enemy_spawner.gd" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://c1h8ke66lipmp" path="res://Scenes/upgrade_menu.tscn" id="3_jjvhh"]
 
 [node name="Main" type="Node2D" unique_id=601171770]
 
@@ -13,5 +14,9 @@ script = ExtResource("3_8gbba")
 [node name="SpawnTimer" type="Timer" parent="EnemySpawner" unique_id=792073234]
 wait_time = 2.0
 autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1725465454]
+
+[node name="UpgradeMenu" parent="CanvasLayer" unique_id=1979849076 instance=ExtResource("3_jjvhh")]
 
 [connection signal="timeout" from="EnemySpawner/SpawnTimer" to="EnemySpawner" method="_on_spawn_timer_timeout"]

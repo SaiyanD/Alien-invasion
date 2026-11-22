@@ -7,14 +7,16 @@ extends CharacterBody2D
 @export var damage:float = 10.0
 @export var xp_reward: int =5
 
+var dead : bool = false
 var knockback_velocity: Vector2 = Vector2.ZERO
 var knockback_timer: float = 0.0
 var contact_cooldown: float = 0.0
+var player: CharacterBody2D
 
 const KNOCKBACK_FORCE = 350
 const KNOCKBACK_DURATION = 0.2
+const XP_GEM_SCENE = preload("res://Scenes/xp_gem.tscn")
 
-var player: CharacterBody2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
@@ -61,11 +63,20 @@ func _physics_process(delta: float) -> void:
 			
 			
 func take_damage(amount: float) -> void:
+	if dead == true:
+		return
 	health -= amount
 	if health <= 0:
-		die()
+		call_deferred("die")
 		
 func die() -> void:
+	dead = true 
+	var xp_gem = XP_GEM_SCENE.instantiate()
+	
+	get_tree().current_scene.add_child(xp_gem)
+	
+	xp_gem.global_position = global_position
+	
 	queue_free()
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, 12.0, Color.RED)

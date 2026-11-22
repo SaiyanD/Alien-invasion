@@ -1,25 +1,32 @@
 extends CharacterBody2D
 
 const BULLET_SCENE= preload("res://Scenes/bullet.tscn")
-
 const SPEED = 150.0
-@onready var health_bar: ProgressBar = $UI/HealthBar
 
+@onready var health_bar: ProgressBar = $UI/HealthBar
 @export var max_health: float = 100.0
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var xp_bar: ProgressBar = $UI/XPBar
+@onready var upgrade_menu: Control = $"../CanvasLayer/UpgradeMenu"
+
 
 
 var health: float
-
 var damage_cooldown: float = 0.0
+var xp : int = 0
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
 
 func _ready() -> void:
 	health_bar.min_value = 0.0
 	health_bar.max_value= max_health
 	health_bar.value = health_bar.max_value
 	health = max_health
-
+	
+	xp_bar.min_value = 0
+	xp_bar.max_value = 50
+	xp_bar.value = xp
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
@@ -112,3 +119,15 @@ func take_damage(amount: float) -> void:
 	
 	if health <=0:
 		print("Player defeated!")
+
+func add_xp(experience: int):
+	xp += experience
+	xp_bar.value= xp
+	
+	if xp >= 50:
+		xp = 0
+		xp_bar.value = 0
+		print("Level Up")
+		upgrade_menu.show()
+		get_tree().paused = true
+	print(xp)

@@ -7,9 +7,16 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 8.0, Color.GREEN)
+	draw_circle(Vector2.ZERO, 5.0, Color.GREEN)
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.call("add_xp", xp_value)
+		queue_free()
