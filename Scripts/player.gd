@@ -14,8 +14,8 @@ const SPEED = 150.0
 var health: float
 var damage_cooldown: float = 0.0
 var xp : int = 0
-
-
+var bullet_damage: float = 10.0
+var shot_cooldown: float = 1.0
 
 
 func _ready() -> void:
@@ -104,6 +104,7 @@ func _on_shoot_timer_timeout() -> void:
 	
 	var direction = (nearest_enemy.global_position - bullet.global_position).normalized()
 	bullet.set("direction", direction)
+	bullet.damage = bullet_damage
 
 func take_damage(amount: float) -> void:
 	if damage_cooldown > 0:
@@ -128,6 +129,6 @@ func add_xp(experience: int):
 		xp = 0
 		xp_bar.value = 0
 		print("Level Up")
-		upgrade_menu.show()
+		upgrade_menu.open_menu(self)
 		get_tree().paused = true
 	print(xp)

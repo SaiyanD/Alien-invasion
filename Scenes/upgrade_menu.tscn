@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cwevqvuxdk4y0" path="res://Scripts/upgrade_menu.gd" id="1_ltp0x"]
 
 [node name="UpgradeMenu" type="Control" unique_id=1979849076]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,14 +32,18 @@ grow_vertical = 2
 layout_mode = 2
 text = "Choose an Upgrade"
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1687418909]
+[node name="Upgrade1" type="Button" parent="VBoxContainer" unique_id=1687418909]
 layout_mode = 2
 text = "Upgrade 1"
 
-[node name="Button2" type="Button" parent="VBoxContainer" unique_id=678703761]
+[node name="Upgade2" type="Button" parent="VBoxContainer" unique_id=678703761]
 layout_mode = 2
 text = "Upgrade 2"
 
-[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1184381197]
+[node name="Upgrade3" type="Button" parent="VBoxContainer" unique_id=1184381197]
 layout_mode = 2
 text = "Upgrade 3"
+
+[connection signal="pressed" from="VBoxContainer/Upgrade1" to="." method="_on_upgrade_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/Upgade2" to="." method="_on_upgade_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Upgrade3" to="." method="_on_upgrade_3_pressed"]
