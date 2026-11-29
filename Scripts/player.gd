@@ -8,14 +8,20 @@ const SPEED = 150.0
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var xp_bar: ProgressBar = $UI/XPBar
 @onready var upgrade_menu: Control = $"../CanvasLayer/UpgradeMenu"
+@onready var shoot_timer: Timer = $ShootTimer
 
 
 
 var health: float
 var damage_cooldown: float = 0.0
 var xp : int = 0
+
 var bullet_damage: float = 10.0
 var shot_cooldown: float = 1.0
+
+var power_shot_level: int = 0
+var swift_shooter_level:int = 0
+var vitality_level: int = 0
 
 
 func _ready() -> void:
@@ -27,6 +33,8 @@ func _ready() -> void:
 	xp_bar.min_value = 0
 	xp_bar.max_value = 50
 	xp_bar.value = xp
+	
+	shoot_timer.wait_time = shot_cooldown
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
@@ -66,7 +74,7 @@ func update_animation(dir: Vector2) -> void:
 	#Idle animations
 	else:
 		if sprite.animation == "Front_Diagonal_run":
-			sprite.play("Front_Diagonal_")
+			sprite.play("Front_Diagonal")
 		elif sprite.animation == "Back_Diagonal_run":
 			sprite.play("Back_Diagonal_idle")
 		elif sprite.animation == "Side_run":
