@@ -1,6 +1,9 @@
 extends Control
 
+
 var player
+
+@onready var upgrade_manager: Node = $"../../UpgradeManager"
 @onready var upgrade_1: Button = $VBoxContainer/Upgrade1
 @onready var upgrade_2: Button = $VBoxContainer/Upgrade2
 @onready var upgrade_3: Button = $VBoxContainer/Upgrade3
@@ -11,6 +14,7 @@ func _ready() -> void:
 
 func open_menu(target_player):
 	player = target_player
+	upgrade_manager.player = player
 	update_buttons()
 	show()
 	get_tree().paused = true
@@ -63,6 +67,35 @@ func _on_upgrade_3_pressed() -> void:
 
 
 func update_buttons() -> void:
-	upgrade_1.text = "Power Shot (Level %d/5)" %player.power_shot_level
-	upgrade_2.text = "Swift Shooter (Level %d/5)" % player.swift_shooter_level
-	upgrade_3.text = "Vitality (Level %d/5)" %player.vitality_level
+	var choices = upgrade_manager.get_random_upgrades()
+	
+	var buttons = [upgrade_1, upgrade_2, upgrade_3]
+	
+	for i in range(buttons.size()):
+		if i < choices.size():
+			var id = choices[i]
+			buttons[i].show()
+			var upgrade = UpgradeData.UPGRADES[id]
+			
+			buttons[i].set_upgrade(
+				id,
+				upgrade["name"],
+				upgrade["description"],
+				player.get_upgrade_level(id),
+				upgrade["max_level"]
+			)
+			
+		else:
+			buttons[i].hide()
+
+
+func select_upgrade(id) -> void:
+	match id:
+		"power_shot":
+			power_shot()
+		
+		"swift_shooter":
+			swift_shooter()
+		
+		"vitality":
+			vitality()

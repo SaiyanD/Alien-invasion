@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1h8ke66lipmp"]
 
 [ext_resource type="Script" uid="uid://cwevqvuxdk4y0" path="res://Scripts/upgrade_menu.gd" id="1_ltp0x"]
+[ext_resource type="Script" uid="uid://dcyvoowxmw1sw" path="res://Scripts/upgrade_button.gd" id="2_11363"]
 
 [node name="UpgradeMenu" type="Control" unique_id=1979849076]
 process_mode = 3
@@ -35,15 +36,14 @@ text = "Choose an Upgrade"
 [node name="Upgrade1" type="Button" parent="VBoxContainer" unique_id=1687418909]
 layout_mode = 2
 text = "Power Shot (Level 0/5)"
+script = ExtResource("2_11363")
 
 [node name="Upgrade2" type="Button" parent="VBoxContainer" unique_id=678703761]
 layout_mode = 2
 text = "Swift Shooter (Level 0/5)"
+script = ExtResource("2_11363")
 
 [node name="Upgrade3" type="Button" parent="VBoxContainer" unique_id=1184381197]
 layout_mode = 2
 text = "Vitality (Level 0/5)"
-
-[connection signal="pressed" from="VBoxContainer/Upgrade1" to="." method="_on_upgrade_1_pressed"]
-[connection signal="pressed" from="VBoxContainer/Upgrade2" to="." method="_on_upgade_2_pressed"]
-[connection signal="pressed" from="VBoxContainer/Upgrade3" to="." method="_on_upgrade_3_pressed"]
+script = ExtResource("2_11363")

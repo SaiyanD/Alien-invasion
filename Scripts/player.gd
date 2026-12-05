@@ -140,3 +140,18 @@ func add_xp(experience: int):
 		upgrade_menu.open_menu(self)
 		get_tree().paused = true
 	print(xp)
+
+
+
+
+func get_upgrade_level(id: String) -> int:
+	match id:
+		"power_shot": 
+			return power_shot_level
+		
+		"swift_shooter":
+			return swift_shooter_level
+		
+		"vitality":
+			return vitality_level
+	return 0
