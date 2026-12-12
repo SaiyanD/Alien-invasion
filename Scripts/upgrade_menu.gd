@@ -16,6 +16,10 @@ func open_menu(target_player):
 	player = target_player
 	upgrade_manager.player = player
 	update_buttons()
+	
+	if upgrade_manager.get_available_upgrades().is_empty():
+		return
+	
 	show()
 	get_tree().paused = true
 

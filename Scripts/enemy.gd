@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
+@export var data: EnemyData
 
-
-@export var health: float = 30.0
-@export var speed: float = 80.0
-@export var damage:float = 10.0
-@export var xp_reward: int =5
+var health: float
+var speed: float
+var damage:float
+var xp_reward: int
 
 var dead : bool = false
 var knockback_velocity: Vector2 = Vector2.ZERO
@@ -20,6 +20,10 @@ const XP_GEM_SCENE = preload("res://Scenes/xp_gem.tscn")
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
+	health = data.health
+	speed = data.speed
+	damage = data.damage
+	xp_reward = data.xp_reward
 
 func _physics_process(delta: float) -> void:
 	if player == null:
@@ -72,6 +76,8 @@ func take_damage(amount: float) -> void:
 func die() -> void:
 	dead = true 
 	var xp_gem = XP_GEM_SCENE.instantiate()
+	
+	xp_gem.xp_value = xp_reward
 	
 	get_tree().current_scene.add_child(xp_gem)
 	

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c1ahwrnel0kms"]
+
+[ext_resource type="Script" uid="uid://dbh754y2xnn2o" path="res://Scripts/enemy_data.gd" id="1_kjw1x"]
+
+[resource]
+script = ExtResource("1_kjw1x")
+enemy_name = "Fast"
+health = 15.0
+speed = 140.0
+xp_reward = 3.0
+metadata/_custom_type_script = "uid://dbh754y2xnn2o"
